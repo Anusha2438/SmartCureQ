@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SmartCure Q</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="admin-page">
+
+    <header class="topbar">
+        <h2>SmartCure Q - Admin</h2>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <main class="dashboard-container">
+        <h1>Admin Dashboard</h1>
+        <p>Manage hospitals, doctors and receptionists.</p>
+
+        <!-- SYSTEM MANAGEMENT -->
+        <section class="booking-section">
+            <h2>System Management</h2>
+
+            <div id="adminContent">
+
+                <!-- HOSPITAL MANAGEMENT -->
+                <h2>Hospital Management</h2>
+
+                <form id="hospitalForm">
+
+                    <input type="text" id="hospitalName"
+                           placeholder="Hospital Name" required>
+
+                    <input type="text" id="hospitalAddress"
+                           placeholder="Hospital Address" required>
+
+                    <input type="text" id="hospitalArea"
+                           placeholder="Area">
+
+                    <input type="text" id="hospitalPhone"
+                           placeholder="Phone Number">
+
+                    <button type="submit">Add Hospital</button>
+
+                </form>
+
+                <h2>Registered Hospitals</h2>
+
+                <div id="hospitalList">
+                    Loading hospitals...
+                </div>
+
+                <!-- DOCTOR MANAGEMENT -->
+                <h2>Doctor Management</h2>
+
+                <div class="booking-section">
+                    <h3>Add New Doctor</h3>
+
+                    <form id="doctorForm"
+                          class="booking-form"
+                          autocomplete="off">
+
+                        <!-- Hidden dummy login fields -->
+                        <div aria-hidden="true"
+                             style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;">
+
+                            <input type="text"
+                                   name="username"
+                                   autocomplete="username"
+                                   tabindex="-1">
+
+                            <input type="password"
+                                   name="password"
+                                   autocomplete="current-password"
+                                   tabindex="-1">
+                        </div>
+
+                        <label for="doctorName">Doctor Name</label>
+                        <input type="text"
+                               id="doctorName"
+                               placeholder="Enter doctor name"
+                               autocomplete="off"
+                               required>
+
+                        <label for="doctorEmail">Email Address</label>
+                        <input
+                            type="email"
+                            id="doctorEmail"
+                            name="doctor_contact_email"
+                            placeholder="Enter email address"
+                            autocomplete="off"
+                            readonly
+                            onfocus="this.removeAttribute('readonly')"
+                            required
+                        >
+
+                        <label for="doctorPassword">Password</label>
+                        <input
+                            type="password"
+                            id="doctorPassword"
+                            name="doctor_account_password"
+                            placeholder="Create a new password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            readonly
+                            onfocus="this.removeAttribute('readonly')"
+                            required
+                        >
+
+                        <label for="doctorPhone">Phone Number</label>
+                        <input type="tel"
+                               id="doctorPhone"
+                               placeholder="Enter phone number"
+                               autocomplete="off">
+
+                        <label for="doctorHospital">Assign Hospital</label>
+                        <select id="doctorHospital" required>
+                            <option value="">Select Hospital</option>
+                        </select>
+
+                        <label for="doctorSpeciality">Speciality</label>
+                        <input type="text"
+                               id="doctorSpeciality"
+                               placeholder="e.g. Cardiologist"
+                               required>
+
+                        <label for="doctorQualification">Qualification</label>
+                        <input type="text"
+                               id="doctorQualification"
+                               placeholder="e.g. MBBS, MD"
+                               required>
+
+                        <label for="doctorExperience">Experience (Years)</label>
+                        <input type="number"
+                               id="doctorExperience"
+                               min="0"
+                               required>
+
+                        <label for="doctorFee">Consultation Fee (₹)</label>
+                        <input type="number"
+                               id="doctorFee"
+                               min="0"
+                               step="0.01"
+                               required>
+
+                        <button type="submit">Register Doctor</button>
+
+                    </form>
+
+                    <p id="doctorMessage"></p>
+                </div>
+
+                <h3>Registered Doctors</h3>
+
+                <div id="doctorList">
+                    Loading doctors...
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STAFF MANAGEMENT -->
+        <section>
+            <h2>Staff Management</h2>
+            <h3>Registered Receptionists</h3>
+
+            <div class="booking-section">
+                <h3>Add New Receptionist</h3>
+
+                <form id="staffForm"
+                      class="booking-form"
+                      autocomplete="off">
+
+                    <!-- Hidden dummy login fields -->
+                    <div aria-hidden="true"
+                         style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;">
+
+                        <input type="text"
+                               name="username"
+                               autocomplete="username"
+                               tabindex="-1">
+
+                        <input type="password"
+                               name="password"
+                               autocomplete="current-password"
+                               tabindex="-1">
+                    </div>
+
+                    <label for="staffName">Receptionist Name</label>
+                    <input
+                        type="text"
+                        id="staffName"
+                        placeholder="Enter receptionist name"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <label for="staffEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="staffEmail"
+                        name="receptionist_contact_email"
+                        placeholder="Enter email address"
+                        autocomplete="off"
+                        readonly
+                        onfocus="this.removeAttribute('readonly')"
+                        required
+                    >
+
+                    <label for="staffPhone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="staffPhone"
+                        placeholder="Enter phone number"
+                        autocomplete="off"
+                    >
+
+                    <label for="staffPassword">Password</label>
+                    <input
+                        type="password"
+                        id="staffPassword"
+                        name="receptionist_account_password"
+                        placeholder="Create a new password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        readonly
+                        onfocus="this.removeAttribute('readonly')"
+                        required
+                    >
+
+                    <label for="staffHospital">Assign Hospital</label>
+                    <select id="staffHospital" required>
+                        <option value="">Select Hospital</option>
+                    </select>
+
+                    <button type="submit">Register Receptionist</button>
+
+                </form>
+
+                <p id="staffMessage"></p>
+            </div>
+
+            <div id="staffList">
+                Loading staff...
+            </div>
+        </section>
+
+        <!-- AI INSIGHTS -->
+        <section class="booking-section">
+            <h2>🧠 AI Insights</h2>
+            <p>Peak hours, doctor pace, no-show rate and recommended actions.</p>
+            <button type="button" id="loadInsightsBtn">Generate Insights</button>
+            <div id="aiInsights"></div>
+        </section>
+
+        <!-- REPORTS AND ANALYTICS -->
+        <section class="booking-section reports-section">
+
+            <h2>Reports & Analytics</h2>
+            <p>Monitor hospital performance, patient activity and token statistics.</p>
+
+            <!-- DATE FILTER -->
+            <div class="report-filters">
+
+                <div>
+                    <label for="reportFrom">From Date</label>
+                    <input type="date" id="reportFrom">
+                </div>
+
+                <div>
+                    <label for="reportTo">To Date</label>
+                    <input type="date" id="reportTo">
+                </div>
+
+                <button type="button" id="filterReportsBtn">
+                    Apply Filter
+                </button>
+
+                <button type="button" id="resetReportsBtn">
+                    Reset
+                </button>
+
+                <button type="button" id="refreshReportsBtn">
+                    Refresh Reports
+                </button>
+
+            </div>
+
+            <p id="reportMessage"></p>
+
+            <!-- SUMMARY CARDS -->
+            <h3 class="report-heading">System Overview</h3>
+
+            <div class="report-summary">
+
+                <div class="report-card">
+                    <span>👥</span>
+                    <h3 id="reportPatients">0</h3>
+                    <p>Total Patients</p>
+                </div>
+
+                <div class="report-card">
+                    <span>👨‍⚕️</span>
+                    <h3 id="reportDoctors">0</h3>
+                    <p>Total Doctors</p>
+                </div>
+
+                <div class="report-card">
+                    <span>🏥</span>
+                    <h3 id="reportHospitals">0</h3>
+                    <p>Total Hospitals</p>
+                </div>
+
+                <div class="report-card">
+                    <span>🎫</span>
+                    <h3 id="reportTokens">0</h3>
+                    <p>Total Tokens</p>
+                </div>
+
+            </div>
+
+            <!-- TOKEN STATUS -->
+            <h3 class="report-heading">Token Status Overview</h3>
+
+            <div class="report-summary">
+
+                <div class="report-card waiting-card">
+                    <h3 id="reportWaiting">0</h3>
+                    <p>Waiting</p>
+                </div>
+
+                <div class="report-card called-card">
+                    <h3 id="reportCalled">0</h3>
+                    <p>Called</p>
+                </div>
+
+                <div class="report-card completed-card">
+                    <h3 id="reportCompleted">0</h3>
+                    <p>Completed</p>
+                </div>
+
+                <div class="report-card skipped-card">
+                    <h3 id="reportSkipped">0</h3>
+                    <p>Skipped</p>
+                </div>
+
+            </div>
+
+            <!-- CHARTS -->
+            <h3 class="report-heading">Visual Analytics</h3>
+
+            <div class="report-charts">
+
+                <div class="report-chart-card">
+                    <h3>Daily Token Bookings</h3>
+                    <canvas id="dailyBookingsChart"></canvas>
+                </div>
+
+                <div class="report-chart-card">
+                    <h3>Token Status Distribution</h3>
+                    <canvas id="tokenStatusChart"></canvas>
+                </div>
+
+                <div class="report-chart-card">
+                    <h3>Hospital-wise Token Statistics</h3>
+                    <canvas id="hospitalStatsChart"></canvas>
+                </div>
+
+                <div class="report-chart-card">
+                    <h3>Doctor-wise Consultations</h3>
+                    <canvas id="doctorStatsChart"></canvas>
+                </div>
+
+            </div>
+
+            <!-- HOSPITAL REPORT TABLE -->
+            <h3 class="report-heading">Hospital Performance Report</h3>
+
+            <div class="report-table-container">
+
+                <table class="report-table">
+
+                    <thead>
+                        <tr>
+                            <th>Hospital</th>
+                            <th>Total Tokens</th>
+                            <th>Completed</th>
+                            <th>Waiting</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="hospitalReportTable">
+                        <tr>
+                            <td colspan="4">Loading reports...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- DOCTOR REPORT TABLE -->
+            <h3 class="report-heading">Doctor Performance Report</h3>
+
+            <div class="report-table-container">
+
+                <table class="report-table">
+
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Speciality</th>
+                            <th>Hospital</th>
+                            <th>Total Tokens</th>
+                            <th>Completed</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="doctorReportTable">
+                        <tr>
+                            <td colspan="5">Loading reports...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- AUDIT LOGS SECTION -->
+        <section class="dashboard-section" id="auditSection">
+
+            <h2>Audit Logs</h2>
+            <p>Monitor activities performed across SmartCure Q.</p>
+
+            <button type="button" onclick="loadAuditLogs()">
+                Refresh Audit Logs
+            </button>
+
+            <div id="auditMessage"></div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Action</th>
+                            <th>Description</th>
+                            <th>IP Address</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="auditLogsList">
+                        <tr>
+                            <td colspan="7">Click Refresh Audit Logs to load records.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="admin.js"></script>
+    <script src="ai-insights.js"></script>
+
+</body>
+</html>

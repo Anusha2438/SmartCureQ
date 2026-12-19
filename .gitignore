@@ -1,0 +1,25 @@
+node_modules/
+.env
+*.log
+database/*.db-wal
+database/*.db-shm
+# The SQLite database holds real patient data - do not publish it
+database/smartcure.db
+
+# Backend secrets and generated files
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/node_modules/
+backend/database/*.db
+backend/database/*.db-wal
+backend/database/*.db-shm
+
+# Nested duplicate project
+SmartCureQ/
+
+# Temporary backup files and patient-data exports
+*.bak
+*.backup*
+*.beforeRefresh.js
+backend/tests/token-backup-*.json

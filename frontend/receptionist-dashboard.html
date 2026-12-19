@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCure Q - Receptionist Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="receptionist-page">
+
+    <header>
+        <h1>SmartCure Q</h1>
+        <p>Receptionist Dashboard</p>
+        <h3 id="receptionWelcome">Welcome, Receptionist!</h3>
+        <button id="receptionLogoutBtn">Logout</button>
+    </header>
+
+    <main>
+        <section class="booking-section">
+            <h2>Today's Patient Queue</h2>
+            <p>Manage booked tokens and patient appointments.</p>
+
+            <div id="queueSummary">
+                Loading queue...
+            </div>
+
+            <div id="queueList">
+                Loading patients...
+            </div>
+            <button type="button" id="callNextBtn">
+                Call Next Patient
+            </button>
+            
+            <p id="callMessage"></p>
+            <button type="button" id="refreshQueueBtn">
+                Refresh Queue
+            </button>
+        </section>
+        <section class="booking-section">
+            <h2>Manage Doctor OPD Schedules</h2>
+            <p>View and update the weekly OPD timings of doctors in your hospital.</p>
+
+            <div id="doctorScheduleList">
+                Loading doctor schedules...
+            </div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="receptionist-dashboard.js"></script>
+</body>
+</html>

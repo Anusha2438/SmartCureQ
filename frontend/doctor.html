@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCure Q - Doctor Login</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <header>
+        <h1>SmartCure Q</h1>
+        <p>Doctor Portal</p>
+    </header>
+
+    <main>
+        <section class="booking-section">
+            <h2>Doctor Login</h2>
+            <p>Log in to manage your patient consultations.</p>
+
+            <form id="doctorLoginForm" class="booking-form">
+
+                <label for="doctorEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="doctorEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="doctorPassword">Password</label>
+                <input
+                    type="password"
+                    id="doctorPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+                <p id="doctorLoginMessage"></p>
+
+            </form>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="doctor.js"></script>
+
+</body>
+</html>

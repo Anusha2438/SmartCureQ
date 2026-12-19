@@ -1,0 +1,1470 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f8f8;
+    color: #243333;
+}
+
+.topbar {
+    background: #087f8c;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar button {
+    background: white;
+    color: #087f8c;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    color: #087f8c;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #637575;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: #087f8c;
+}
+
+.card p {
+    color: #637575;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.card a {
+    display: inline-block;
+    background: #087f8c;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.card a:hover {
+    background: #06636d;
+}
+
+.info-section {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+}
+
+.info-section h2 {
+    color: #087f8c;
+    margin-bottom: 10px;
+}
+
+.info-section p {
+    color: #637575;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #637575;
+}
+
+@media (max-width: 650px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+}
+
+/* ===== HOSPITAL AND DOCTOR SECTIONS ===== */
+
+main {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+main section {
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+main section h2 {
+    color: #087f78;
+    font-size: 26px;
+    margin-bottom: 22px;
+    border-left: 5px solid #0d9488;
+    padding-left: 12px;
+}
+
+/* Hospital and doctor card layouts */
+
+#hospitalList,
+#doctorList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+/* Individual cards */
+
+#hospitalList .feature-card,
+#doctorList .feature-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid #e2eeee;
+    box-shadow: 0 4px 15px rgba(0, 70, 70, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-width: 0;
+}
+
+#hospitalList .feature-card:hover,
+#doctorList .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 70, 70, 0.14);
+}
+
+#hospitalList .feature-card h3,
+#doctorList .feature-card h3 {
+    color: #087f78;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+#hospitalList .feature-card p,
+#doctorList .feature-card p {
+    color: #53636b;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 5px 0;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+    main {
+        padding: 18px;
+    }
+
+    #hospitalList,
+    #doctorList {
+        grid-template-columns: 1fr;
+    }
+
+    main section h2 {
+        font-size: 22px;
+    }
+}
+
+/* ===== Digital Token Booking Section ===== */
+
+.booking-section {
+    background: #ffffff;
+    padding: 30px;
+    margin: 35px 0;
+    border-radius: 16px;
+    border: 1px solid #e2eeee;
+    box-shadow: 0 5px 20px rgba(0, 70, 70, 0.07);
+}
+
+.booking-section > p {
+    color: #64748b;
+    margin-bottom: 22px;
+    font-size: 16px;
+}
+
+/* Booking form layout */
+
+.booking-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    max-width: 550px;
+}
+
+.booking-form label {
+    font-weight: 600;
+    color: #334155;
+    margin-top: 8px;
+}
+
+.booking-form select,
+.booking-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #f8fafc;
+    color: #334155;
+}
+
+.booking-form select:focus,
+.booking-form input:focus {
+    outline: none;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+#bookTokenBtn,
+#refreshBookingsBtn {
+    background: #0d9488;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background 0.2s ease;
+}
+
+#bookTokenBtn:hover,
+#refreshBookingsBtn:hover {
+    background: #087f78;
+}
+
+#bookTokenBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+#bookingMessage {
+    color: #087f78;
+    font-weight: 600;
+}
+
+/* Booking confirmation card */
+
+#tokenResult .feature-card {
+    margin-top: 20px;
+    padding: 22px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 12px;
+}
+
+/* ===== My Bookings History ===== */
+
+#myBookings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin: 22px 0;
+}
+
+#myBookings .feature-card {
+    background: #f8fafc;
+    border: 1px solid #dbe7e7;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 70, 70, 0.06);
+    transition: transform 0.2s ease;
+}
+
+#myBookings .feature-card:hover {
+    transform: translateY(-4px);
+}
+
+#myBookings .feature-card h3 {
+    color: #087f78;
+    margin-bottom: 16px;
+    font-size: 20px;
+}
+
+#myBookings .feature-card p {
+    color: #475569;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+    .booking-section {
+        padding: 18px;
+    }
+
+    .booking-form {
+        max-width: 100%;
+    }
+
+    #myBookings {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   RECEPTIONIST DASHBOARD DESIGN
+================================= */
+
+.receptionist-page {
+    margin: 0;
+    padding: 0;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+}
+
+/* Header */
+.receptionist-page header {
+    background: #102a43;
+    color: white;
+    padding: 25px 6%;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.receptionist-page header h1 {
+    font-size: 30px;
+    margin: 0 0 5px;
+    color: white;
+}
+
+.receptionist-page header p {
+    margin: 5px 0;
+    color: #cbd5e1;
+}
+
+.receptionist-page header h3 {
+    display: inline-block;
+    margin: 15px 20px 0 0;
+    font-size: 16px;
+    color: #e2e8f0;
+}
+
+.receptionist-page header button {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Main dashboard */
+.receptionist-page main {
+    width: 88%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* Queue section */
+.receptionist-page .booking-section {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(15, 23, 42, 0.06);
+}
+
+.receptionist-page .booking-section h2 {
+    color: #0f766e;
+    font-size: 27px;
+    margin-top: 0;
+}
+
+.receptionist-page .booking-section > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* Summary and patient cards */
+.receptionist-page .feature-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #0d9488;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 15px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.receptionist-page .feature-card h3 {
+    color: #0f766e;
+    margin-top: 0;
+}
+
+.receptionist-page .feature-card p {
+    color: #475569;
+    margin: 10px 0;
+}
+
+/* Dashboard buttons */
+.receptionist-page main button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 12px 10px 0 0;
+    transition: 0.2s;
+}
+
+.receptionist-page #callNextBtn {
+    background: #0d9488;
+    color: white;
+}
+
+.receptionist-page #refreshQueueBtn {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.receptionist-page main button:hover,
+.receptionist-page header button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.receptionist-page button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Call message */
+.receptionist-page #callMessage {
+    color: #0f766e;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .receptionist-page main {
+        width: 92%;
+        margin: 20px auto;
+    }
+
+    .receptionist-page .booking-section {
+        padding: 22px;
+    }
+
+    .receptionist-page header {
+        padding: 20px;
+    }
+}
+/* QUEUE STATISTICS */
+
+.receptionist-page .queue-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.receptionist-page .stat-card {
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+}
+
+.receptionist-page .stat-card h3 {
+    font-size: 30px;
+    color: #0f766e;
+    margin: 0 0 8px;
+}
+
+.receptionist-page .stat-card p {
+    color: #475569;
+    margin: 0;
+    font-weight: bold;
+}
+
+/* ===== DOCTOR DASHBOARD DESIGN ===== */
+
+.doctor-page {
+    margin: 0;
+    padding: 0;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+}
+
+.doctor-page header {
+    background: #102a43;
+    color: white;
+    padding: 25px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.doctor-page header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.doctor-page header p {
+    margin: 5px 0;
+    color: #cbd5e1;
+}
+
+.doctor-page header h3 {
+    margin: 0;
+}
+
+.doctor-page button {
+    background: #0d9488;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.doctor-page button:hover {
+    background: #0f766e;
+}
+
+.doctor-page main {
+    width: 88%;
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0;
+}
+
+.doctor-page .booking-section {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.doctor-page .booking-section h2 {
+    color: #0f766e;
+    font-size: 27px;
+    margin-top: 0;
+}
+
+.doctor-page .booking-section > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.doctor-page .queue-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.doctor-page .stat-card {
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.doctor-page .stat-card h3 {
+    font-size: 30px;
+    color: #0f766e;
+    margin: 0 0 8px;
+}
+
+.doctor-page .stat-card p {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+}
+
+.doctor-page .booking-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #0d9488;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
+
+.doctor-page .booking-card h3 {
+    color: #0f766e;
+    margin-top: 0;
+}
+
+.doctor-page .booking-card p {
+    color: #475569;
+    margin: 10px 0;
+}
+
+.doctor-page #doctorMessage {
+    color: #0f766e;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .doctor-page main {
+        width: 94%;
+    }
+
+    .doctor-page .booking-section {
+        padding: 18px;
+    }
+
+    .doctor-page header {
+        padding: 20px;
+    }
+}
+
+/* OPD Schedule Design */
+.opd-schedule {
+    background: #f8fbff;
+    border: 1px solid #dce8f5;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 18px;
+    margin-bottom: 20px;
+}
+
+.opd-schedule h3 {
+    color: #173b63;
+    font-size: 19px;
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #dce8f5;
+}
+
+.opd-schedule .schedule-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    background: white;
+    border: 1px solid #e7edf5;
+    border-radius: 9px;
+}
+
+.opd-schedule .schedule-day {
+    color: #344b63;
+    font-weight: 600;
+}
+
+.opd-schedule .schedule-time {
+    color: #176b45;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.opd-schedule .available-label {
+    color: #16834a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.opd-schedule .schedule-message {
+    color: #64748b;
+    padding: 8px 0;
+    margin: 0;
+}
+
+/* =================================
+   SMARTCURE Q - ADMIN DASHBOARD
+================================= */
+
+.admin-page {
+    background: #f3f8f8;
+    color: #243333;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Header */
+.admin-page .topbar {
+    background: #087f8c;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.admin-page .topbar h2 {
+    font-size: 27px;
+    margin: 0;
+}
+
+.admin-page .topbar button {
+    background: white;
+    color: #087f8c;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.admin-page .topbar button:hover {
+    background: #e6f5f5;
+}
+
+/* Main container */
+.admin-page .dashboard-container {
+    width: 88%;
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0;
+}
+
+.admin-page .dashboard-container > h1 {
+    color: #087f8c;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.admin-page .dashboard-container > p {
+    color: #637575;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+/* Management section */
+.admin-page .booking-section {
+    background: white;
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 16px;
+    border: 1px solid #e2eeee;
+    box-shadow: 0 5px 20px rgba(0, 70, 70, 0.07);
+}
+
+.admin-page .booking-section h2 {
+    color: #087f8c;
+    font-size: 25px;
+    margin: 10px 0 22px;
+}
+
+/* Hospital form */
+.admin-page #hospitalForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.admin-page #hospitalForm input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #f8fafc;
+}
+
+.admin-page #hospitalForm input:focus {
+    outline: none;
+    border-color: #087f8c;
+    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.12);
+}
+
+.admin-page #hospitalForm button {
+    background: #087f8c;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.admin-page #hospitalForm button:hover {
+    background: #06636d;
+}
+
+/* Hospital list */
+.admin-page #hospitalList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.admin-page #hospitalList .feature-card {
+    background: white;
+    padding: 24px;
+    border: 1px solid #e2eeee;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 70, 70, 0.06);
+}
+
+.admin-page #hospitalList .feature-card h3 {
+    color: #087f8c;
+    margin-bottom: 12px;
+}
+
+.admin-page #hospitalList .feature-card p {
+    color: #637575;
+    line-height: 1.7;
+    margin: 6px 0;
+}
+
+.admin-page #hospitalList button {
+    background: #087f8c;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 12px 8px 0 0;
+}
+
+.admin-page #hospitalList button:hover {
+    background: #06636d;
+}
+
+/* Mobile responsive */
+@media (max-width: 650px) {
+    .admin-page .dashboard-container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .admin-page .dashboard-container > h1 {
+        font-size: 28px;
+    }
+
+    .admin-page .booking-section {
+        padding: 20px;
+    }
+
+    .admin-page #hospitalForm {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page .topbar {
+        padding: 17px 5%;
+    }
+}
+
+/* =================================
+   ADMIN - DOCTOR AND STAFF MANAGEMENT
+================================= */
+
+/* Doctor and staff card layouts */
+.admin-page #doctorList,
+.admin-page #staffList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 20px;
+}
+
+/* Doctor and staff cards */
+.admin-page #doctorList .feature-card,
+.admin-page #staffList .feature-card {
+    background: #ffffff;
+    padding: 24px;
+    border: 1px solid #e2eeee;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 70, 70, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-width: 0;
+}
+
+/* Card hover effect */
+.admin-page #doctorList .feature-card:hover,
+.admin-page #staffList .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 70, 70, 0.12);
+}
+
+/* Card headings */
+.admin-page #doctorList .feature-card h3,
+.admin-page #staffList .feature-card h3 {
+    color: #087f8c;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* Card details */
+.admin-page #doctorList .feature-card p,
+.admin-page #staffList .feature-card p {
+    color: #53636b;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Doctor and hospital action buttons */
+.admin-page #hospitalList button,
+.admin-page #doctorList button,
+.admin-page #staffList button {
+    background: #087f8c;
+    color: white;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 12px 8px 0 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* Button hover */
+.admin-page #hospitalList button:hover,
+.admin-page #doctorList button:hover,
+.admin-page #staffList button:hover {
+    background: #06636d;
+    transform: translateY(-2px);
+}
+
+/* Staff section heading */
+.admin-page #staffList {
+    margin-bottom: 25px;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 650px) {
+    .admin-page #doctorList,
+    .admin-page #staffList {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page #doctorList .feature-card,
+    .admin-page #staffList .feature-card {
+        padding: 20px;
+    }
+}
+
+/* =================================
+   PATIENT DASHBOARD - PROFESSIONAL DESIGN
+================================= */
+
+body:has(#welcomeText) {
+    background: #f1f7f8;
+}
+
+body:has(#welcomeText) .topbar {
+    background: linear-gradient(110deg, #075985, #0d9488);
+    padding: 20px 6%;
+    box-shadow: 0 3px 15px rgba(0, 70, 90, 0.12);
+}
+
+body:has(#welcomeText) .topbar h2 {
+    font-size: 25px;
+    letter-spacing: 0.4px;
+}
+
+body:has(#welcomeText) .topbar button {
+    border-radius: 8px;
+    padding: 11px 22px;
+    transition: 0.2s;
+}
+
+body:has(#welcomeText) .topbar button:hover {
+    background: #e0f2fe;
+    transform: translateY(-2px);
+}
+
+body:has(#welcomeText) .container {
+    width: 88%;
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0;
+}
+
+body:has(#welcomeText) .welcome {
+    background: linear-gradient(120deg, #e0f2fe, #ccfbf1);
+    padding: 35px;
+    border-radius: 18px;
+    border-left: 6px solid #0d9488;
+    margin-bottom: 30px;
+}
+
+body:has(#welcomeText) .welcome h1 {
+    color: #075985;
+    font-size: 32px;
+}
+
+body:has(#welcomeText) .welcome p {
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+body:has(#welcomeText) .dashboard-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+body:has(#welcomeText) .card {
+    border: 1px solid #e0eeee;
+    border-radius: 15px;
+    transition: 0.25s;
+    min-width: 0;
+}
+
+body:has(#welcomeText) .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px rgba(0, 80, 90, 0.12);
+}
+
+body:has(#welcomeText) .card h3 {
+    color: #075985;
+}
+
+body:has(#welcomeText) .card a {
+    background: #0d9488;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+body:has(#welcomeText) .card a:hover {
+    background: #087f78;
+}
+
+body:has(#welcomeText) .info-section,
+body:has(#welcomeText) .booking-section {
+    background: white;
+    padding: 28px;
+    margin: 30px 0;
+    border-radius: 16px;
+    border: 1px solid #e0eeee;
+    box-shadow: 0 4px 16px rgba(0, 70, 70, 0.05);
+}
+
+body:has(#welcomeText) .info-section h2,
+body:has(#welcomeText) .booking-section h2 {
+    color: #075985;
+    font-size: 24px;
+    border-left: 5px solid #0d9488;
+    padding-left: 12px;
+    margin-bottom: 15px;
+}
+
+body:has(#welcomeText) #hospitalList,
+body:has(#welcomeText) #doctorList {
+    margin-top: 20px;
+}
+
+body:has(#welcomeText) #hospitalList .feature-card,
+body:has(#welcomeText) #doctorList .feature-card {
+    background: #f8fcfc;
+    border-radius: 13px;
+    border: 1px solid #dceaea;
+}
+
+body:has(#welcomeText) #hospitalList .feature-card:hover,
+body:has(#welcomeText) #doctorList .feature-card:hover {
+    border-color: #0d9488;
+}
+
+body:has(#welcomeText) .booking-form {
+    max-width: 650px;
+}
+
+body:has(#welcomeText) #opdSchedule {
+    background: #f0fdfa;
+    border-color: #bce9df;
+}
+
+body:has(#welcomeText) #tokenResult .feature-card {
+    border-left: 5px solid #0d9488;
+}
+
+body:has(#welcomeText) #myBookings .feature-card {
+    border-left: 5px solid #0d9488;
+}
+
+body:has(#welcomeText) #myBookings .feature-card:hover {
+    border-color: #0d9488;
+}
+
+body:has(#welcomeText) footer {
+    background: #e5f1f2;
+    margin-top: 45px;
+}
+
+/* Responsive Patient Dashboard */
+
+@media (max-width: 950px) {
+    body:has(#welcomeText) .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    body:has(#welcomeText) .container {
+        width: 92%;
+    }
+
+    body:has(#welcomeText) .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    body:has(#welcomeText) .welcome {
+        padding: 24px;
+    }
+
+    body:has(#welcomeText) .welcome h1 {
+        font-size: 25px;
+    }
+
+    body:has(#welcomeText) .info-section,
+    body:has(#welcomeText) .booking-section {
+        padding: 19px;
+    }
+}
+
+/* ==============================
+   REPORTS & ANALYTICS
+============================== */
+
+.reports-section {
+    margin-top: 30px;
+}
+
+.report-heading {
+    margin-bottom: 20px;
+}
+
+.report-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.report-filters input {
+    padding: 11px;
+    border: 1px solid #cbd5d5;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.report-filters button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #087f8c;
+    color: white;
+    cursor: pointer;
+}
+
+.report-filters button:hover {
+    background: #066873;
+}
+
+#reportMessage {
+    margin: 12px 0;
+    color: #087f8c;
+}
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.report-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    border-left: 5px solid #087f8c;
+}
+
+.report-card h3 {
+    color: #526363;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.report-card p {
+    color: #087f8c;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.waiting-card {
+    border-left-color: #e0a126;
+}
+
+.called-card {
+    border-left-color: #4285d4;
+}
+
+.completed-card {
+    border-left-color: #269b65;
+}
+
+.skipped-card {
+    border-left-color: #d65b5b;
+}
+
+.report-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.report-chart-card {
+    min-width: 0;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.report-chart-card h3 {
+    margin-bottom: 18px;
+    color: #243333;
+}
+
+.report-chart-card canvas {
+    width: 100% !important;
+    max-height: 300px;
+}
+
+.report-table-container {
+    overflow-x: auto;
+    margin: 20px 0;
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+.report-table th,
+.report-table td {
+    padding: 13px;
+    border-bottom: 1px solid #e5eeee;
+    text-align: left;
+}
+
+.report-table th {
+    background: #eaf5f5;
+    color: #087f8c;
+}
+
+@media (max-width: 900px) {
+    .report-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .report-charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .report-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .report-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .report-filters input,
+    .report-filters button {
+        width: 100%;
+    }
+}
+
+/* ==============================
+   AUDIT LOGS - MODERN DESIGN
+============================== */
+
+#auditSection {
+    margin-top: 30px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+}
+
+#auditSection h2 {
+    color: #173b65;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+#auditSection > p {
+    color: #718096;
+    margin-bottom: 22px;
+}
+
+#auditSection button {
+    background: #1769aa;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 18px;
+    transition: 0.2s;
+}
+
+#auditSection button:hover {
+    background: #10558d;
+}
+
+#auditMessage {
+    color: #16804a;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#auditSection .table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+}
+
+#auditSection table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    background: white;
+}
+
+#auditSection thead {
+    background: #edf4fb;
+}
+
+#auditSection th {
+    color: #24466b;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    padding: 16px 13px;
+    white-space: nowrap;
+}
+
+#auditSection td {
+    color: #46566a;
+    font-size: 13px;
+    padding: 15px 13px;
+    border-top: 1px solid #edf0f4;
+    line-height: 1.6;
+    vertical-align: middle;
+}
+
+#auditSection tbody tr:hover {
+    background: #f5f9fd;
+}
+
+#auditSection td:nth-child(1) {
+    color: #718096;
+    font-weight: 600;
+}
+
+#auditSection td:nth-child(2) {
+    color: #173b65;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#auditSection td:nth-child(3) {
+    text-transform: capitalize;
+}
+
+#auditSection td:nth-child(4) {
+    color: #1769aa;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#auditSection td:nth-child(5) {
+    min-width: 280px;
+}
+
+#auditSection td:nth-child(6),
+#auditSection td:nth-child(7) {
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    #auditSection {
+        padding: 15px;
+    }
+
+    #auditSection h2 {
+        font-size: 20px;
+    }
+}

@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCure Q - Doctor Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="doctor-page">
+
+    <header>
+        <h1>SmartCure Q</h1>
+        <p>Doctor Dashboard</p>
+        <h3 id="doctorWelcome">Welcome, Doctor</h3>
+        <button id="doctorLogoutBtn">Logout</button>
+    </header>
+
+    <main>
+        <section class="booking-section">
+            <h2>Today's Patient Queue</h2>
+            <p>View your scheduled patients and consultation status.</p>
+
+            <div id="doctorQueueSummary"></div>
+
+            <div id="doctorQueue">
+                Loading patients...
+            </div>
+
+            <button type="button" id="refreshDoctorQueueBtn">
+                Refresh Queue
+            </button>
+
+            <p id="doctorMessage"></p>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="doctor-dashboard.js"></script>
+</body>
+</html>

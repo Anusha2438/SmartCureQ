@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCure Q - Receptionist Login</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <header>
+        <h1>SmartCure Q</h1>
+        <p>Receptionist Portal</p>
+    </header>
+
+    <main>
+        <section class="booking-section">
+            <h2>Receptionist Login</h2>
+            <p>Log in to manage the hospital patient queue.</p>
+
+            <form id="receptionistLoginForm" class="booking-form">
+
+                <label for="receptionEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="receptionEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="receptionPassword">Password</label>
+                <input
+                    type="password"
+                    id="receptionPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+                <p id="loginMessage"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="receptionist.js"></script>
+</body>
+</html>
