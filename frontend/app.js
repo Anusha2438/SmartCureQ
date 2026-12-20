@@ -1,4 +1,8 @@
+// SmartCure Q - Patient Authentication
+
 const API = `${window.SMARTCUREQ_API}/api/auth`;
+
+console.log("Authentication API:", API);
 
 // =====================================
 // PATIENT REGISTRATION
@@ -32,7 +36,9 @@ document.getElementById("registerForm")
 
         const result = await response.json();
 
-        message.textContent = result.message;
+        message.textContent =
+            result.message || "Registration completed.";
+
         message.style.color = response.ok ? "green" : "red";
 
         if (response.ok) {
@@ -80,7 +86,9 @@ document.getElementById("loginForm")
 
         const result = await response.json();
 
-        message.textContent = result.message;
+        message.textContent =
+            result.message || "Login failed.";
+
         message.style.color = response.ok ? "green" : "red";
 
         if (response.ok && result.token && result.user) {
@@ -94,6 +102,9 @@ document.getElementById("loginForm")
                 "patientName",
                 result.user.name
             );
+
+            message.textContent = "Login successful!";
+            message.style.color = "green";
 
             window.location.href = "patient.html";
         }

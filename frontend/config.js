@@ -1,20 +1,29 @@
-// SmartCure Q - one place to choose which backend the pages talk to.
-// On your own computer (localhost or a file) it uses http://localhost:5000.
-// Anywhere else (Netlify) it uses the deployed backend below.
+
+// SmartCure Q - Backend Configuration
 (function () {
-    const DEPLOYED_BACKEND = "https://smartcureq-backend.onrender.com";
+    const DEPLOYED_BACKEND =
+        "https://smartcureq-backend-lx1b.onrender.com";
+
     const isLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
-    const base = isLocal ? "http://localhost:5000" : DEPLOYED_BACKEND;
+
+    const base = isLocal
+        ? "http://localhost:5000"
+        : DEPLOYED_BACKEND;
 
     window.SMARTCUREQ_API = base;
 
-    // Existing code calls the deployed URL directly; redirect those calls to `base`
+    // Redirect existing deployed backend calls to the selected backend.
     if (base !== DEPLOYED_BACKEND) {
         const originalFetch = window.fetch.bind(window);
+
         window.fetch = (input, init) => {
-            if (typeof input === "string" && input.startsWith(DEPLOYED_BACKEND)) {
+            if (
+                typeof input === "string" &&
+                input.startsWith(DEPLOYED_BACKEND)
+            ) {
                 input = base + input.slice(DEPLOYED_BACKEND.length);
             }
+
             return originalFetch(input, init);
         };
     }
