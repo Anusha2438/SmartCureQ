@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 
@@ -7,7 +6,10 @@ const bcrypt = require("bcryptjs");
 const adminMiddleware = require("../adminMiddleware");
 const createAuditLog = require("../auditHelper");
 
+// =====================================
 // GET ALL DOCTORS
+// =====================================
+
 router.get("/", (req, res) => {
     const query = `
         SELECT
@@ -18,7 +20,8 @@ router.get("/", (req, res) => {
             Doctors.qualification,
             Doctors.experience,
             Doctors.consultation_fee,
-            COALESCE(Users.name, Doctors.name) AS name,
+            Doctors.booking_enabled,
+            COALESCE(Users.name, 'Doctor') AS name,
             Users.email,
             Users.phone,
             Hospitals.name AS hospital_name,
@@ -31,6 +34,8 @@ router.get("/", (req, res) => {
 
     db.all(query, [], (err, doctors) => {
         if (err) {
+            console.error("GET ALL DOCTORS ERROR:", err);
+
             return res.status(500).json({
                 message: "Unable to fetch doctors."
             });
@@ -43,7 +48,10 @@ router.get("/", (req, res) => {
     });
 });
 
+// =====================================
 // GET DOCTORS BY HOSPITAL
+// =====================================
+
 router.get("/hospital/:hospitalId", (req, res) => {
     const hospitalId = Number(req.params.hospitalId);
 
@@ -62,17 +70,21 @@ router.get("/hospital/:hospitalId", (req, res) => {
             Doctors.qualification,
             Doctors.experience,
             Doctors.consultation_fee,
-            COALESCE(Users.name, Doctors.name) AS name,
+            Doctors.booking_enabled,
+            COALESCE(Users.name, 'Doctor') AS name,
             Hospitals.name AS hospital_name
         FROM Doctors
         LEFT JOIN Users ON Doctors.user_id = Users.id
         JOIN Hospitals ON Doctors.hospital_id = Hospitals.id
-        WHERE Doctors.hospital_id = ? AND Doctors.booking_enabled = 1
+        WHERE Doctors.hospital_id = ?
+        AND Doctors.booking_enabled = 1
         ORDER BY Doctors.speciality
     `;
 
     db.all(query, [hospitalId], (err, doctors) => {
         if (err) {
+            console.error("HOSPITAL DOCTORS ERROR:", err);
+
             return res.status(500).json({
                 message: "Unable to fetch hospital doctors."
             });
@@ -85,17 +97,28 @@ router.get("/hospital/:hospitalId", (req, res) => {
     });
 });
 
+// =====================================
 // REGISTER NEW DOCTOR (ADMIN ONLY)
+// =====================================
+
 router.post("/", adminMiddleware, async (req, res) => {
     const {
-        name, email, password, phone, hospital_id,
-        speciality, qualification, experience, consultation_fee
+        name,
+        email,
+        password,
+        phone,
+        hospital_id,
+        speciality,
+        qualification,
+        experience,
+        consultation_fee
     } = req.body;
 
     if (
         !name || !email || !password || !hospital_id ||
         !speciality || !qualification ||
-        experience === undefined || consultation_fee === undefined
+        experience === undefined ||
+        consultation_fee === undefined
     ) {
         return res.status(400).json({
             message: "Please provide all required doctor details."
@@ -115,7 +138,8 @@ router.post("/", adminMiddleware, async (req, res) => {
 
     if (
         !Number.isInteger(hospitalId) || hospitalId <= 0 ||
-        !Number.isInteger(experienceValue) || experienceValue < 0 ||
+        !Number.isInteger(experienceValue) ||
+        experienceValue < 0 ||
         !Number.isFinite(feeValue) || feeValue < 0
     ) {
         return res.status(400).json({
@@ -124,7 +148,9 @@ router.post("/", adminMiddleware, async (req, res) => {
     }
 
     if (
-        !name.trim() || !speciality.trim() || !qualification.trim() ||
+        !name.trim() ||
+        !speciality.trim() ||
+        !qualification.trim() ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)
     ) {
         return res.status(400).json({
@@ -164,13 +190,18 @@ router.post("/", adminMiddleware, async (req, res) => {
                             (name, email, password, phone, role, hospital_id)
                             VALUES (?, ?, ?, ?, 'doctor', ?)`,
                             [
-                                name.trim(), cleanEmail, hashedPassword,
-                                phone ? phone.trim() : null, hospitalId
+                                name.trim(),
+                                cleanEmail,
+                                hashedPassword,
+                                phone ? phone.trim() : null,
+                                hospitalId
                             ],
                             function (userErr) {
                                 if (userErr) {
                                     return db.run("ROLLBACK", () => {
-                                        if (userErr.message.includes("UNIQUE")) {
+                                        if (
+                                            userErr.message.includes("UNIQUE")
+                                        ) {
                                             return res.status(409).json({
                                                 message: "Email already registered."
                                             });
@@ -186,12 +217,23 @@ router.post("/", adminMiddleware, async (req, res) => {
 
                                 db.run(
                                     `INSERT INTO Doctors
-                                    (user_id, hospital_id, speciality,
-                                    qualification, experience, consultation_fee)
-                                    VALUES (?, ?, ?, ?, ?, ?)`,
+                                    (
+                                        user_id,
+                                        hospital_id,
+                                        speciality,
+                                        qualification,
+                                        experience,
+                                        consultation_fee,
+                                        booking_enabled
+                                    )
+                                    VALUES (?, ?, ?, ?, ?, ?, 1)`,
                                     [
-                                        userId, hospitalId, speciality.trim(),
-                                        qualification.trim(), experienceValue, feeValue
+                                        userId,
+                                        hospitalId,
+                                        speciality.trim(),
+                                        qualification.trim(),
+                                        experienceValue,
+                                        feeValue
                                     ],
                                     function (doctorErr) {
                                         if (doctorErr) {
@@ -203,26 +245,44 @@ router.post("/", adminMiddleware, async (req, res) => {
                                         }
 
                                         const doctorId = this.lastID;
+
                                         const days = [
-                                            "Monday", "Tuesday", "Wednesday",
-                                            "Thursday", "Friday", "Saturday"
+                                            "Monday",
+                                            "Tuesday",
+                                            "Wednesday",
+                                            "Thursday",
+                                            "Friday",
+                                            "Saturday"
                                         ];
 
                                         const isDermatology =
-                                            speciality.toLowerCase().includes("dermat");
+                                            speciality.toLowerCase()
+                                                .includes("dermat");
 
-                                        const startTime = isDermatology ? "10:00" : "09:00";
-                                        const endTime = isDermatology ? "14:00" : "13:00";
+                                        const startTime =
+                                            isDermatology ? "10:00" : "09:00";
+
+                                        const endTime =
+                                            isDermatology ? "14:00" : "13:00";
 
                                         const scheduleInsert = db.prepare(
                                             `INSERT INTO DoctorSchedules
-                                            (doctor_id, day_of_week, start_time, end_time, is_available)
+                                            (
+                                                doctor_id,
+                                                day_of_week,
+                                                start_time,
+                                                end_time,
+                                                is_available
+                                            )
                                             VALUES (?, ?, ?, ?, 1)`
                                         );
 
                                         days.forEach(day => {
                                             scheduleInsert.run([
-                                                doctorId, day, startTime, endTime
+                                                doctorId,
+                                                day,
+                                                startTime,
+                                                endTime
                                             ]);
                                         });
 
@@ -266,13 +326,18 @@ router.post("/", adminMiddleware, async (req, res) => {
             }
         );
     } catch (error) {
+        console.error("DOCTOR REGISTRATION ERROR:", error);
+
         res.status(500).json({
             message: "Server error during doctor registration."
         });
     }
 });
 
+// =====================================
 // UPDATE DOCTOR (ADMIN ONLY)
+// =====================================
+
 router.put("/:id", adminMiddleware, (req, res) => {
     const doctorId = Number(req.params.id);
 
@@ -283,13 +348,25 @@ router.put("/:id", adminMiddleware, (req, res) => {
     }
 
     const {
-        name, email, phone, hospital_id,
-        speciality, qualification, experience, consultation_fee
+        name,
+        email,
+        phone,
+        hospital_id,
+        speciality,
+        qualification,
+        experience,
+        consultation_fee
     } = req.body;
 
     const allowedFields = [
-        "name", "email", "phone", "hospital_id",
-        "speciality", "qualification", "experience", "consultation_fee"
+        "name",
+        "email",
+        "phone",
+        "hospital_id",
+        "speciality",
+        "qualification",
+        "experience",
+        "consultation_fee"
     ];
 
     if (!allowedFields.some(field =>
@@ -301,7 +378,11 @@ router.put("/:id", adminMiddleware, (req, res) => {
     }
 
     db.get(
-        `SELECT Doctors.*, Users.name, Users.email, Users.phone
+        `SELECT
+            Doctors.*,
+            Users.name AS name,
+            Users.email,
+            Users.phone
          FROM Doctors
          LEFT JOIN Users ON Doctors.user_id = Users.id
          WHERE Doctors.id = ?`,
@@ -319,27 +400,47 @@ router.put("/:id", adminMiddleware, (req, res) => {
                 });
             }
 
-            const updatedName = name !== undefined ? String(name).trim() : doctor.name;
+            const updatedName = name !== undefined
+                ? String(name).trim()
+                : doctor.name;
+
             const updatedEmail = email !== undefined
-                ? String(email).trim().toLowerCase() : doctor.email;
+                ? String(email).trim().toLowerCase()
+                : doctor.email;
+
             const updatedPhone = phone !== undefined
-                ? (String(phone).trim() || null) : doctor.phone;
+                ? (String(phone).trim() || null)
+                : doctor.phone;
+
             const updatedHospitalId = hospital_id !== undefined
-                ? Number(hospital_id) : doctor.hospital_id;
+                ? Number(hospital_id)
+                : doctor.hospital_id;
+
             const updatedSpeciality = speciality !== undefined
-                ? String(speciality).trim() : doctor.speciality;
+                ? String(speciality).trim()
+                : doctor.speciality;
+
             const updatedQualification = qualification !== undefined
-                ? String(qualification).trim() : doctor.qualification;
+                ? String(qualification).trim()
+                : doctor.qualification;
+
             const updatedExperience = experience !== undefined
-                ? Number(experience) : Number(doctor.experience);
+                ? Number(experience)
+                : Number(doctor.experience);
+
             const updatedFee = consultation_fee !== undefined
-                ? Number(consultation_fee) : Number(doctor.consultation_fee);
+                ? Number(consultation_fee)
+                : Number(doctor.consultation_fee);
 
             if (
-                !Number.isInteger(updatedHospitalId) || updatedHospitalId <= 0 ||
-                !Number.isInteger(updatedExperience) || updatedExperience < 0 ||
-                !Number.isFinite(updatedFee) || updatedFee < 0 ||
-                !updatedSpeciality || !updatedQualification
+                !Number.isInteger(updatedHospitalId) ||
+                updatedHospitalId <= 0 ||
+                !Number.isInteger(updatedExperience) ||
+                updatedExperience < 0 ||
+                !Number.isFinite(updatedFee) ||
+                updatedFee < 0 ||
+                !updatedSpeciality ||
+                !updatedQualification
             ) {
                 return res.status(400).json({
                     message: "Please enter valid doctor details."
@@ -347,7 +448,8 @@ router.put("/:id", adminMiddleware, (req, res) => {
             }
 
             if (doctor.user_id && (
-                !updatedName || !updatedEmail ||
+                !updatedName ||
+                !updatedEmail ||
                 !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(updatedEmail)
             )) {
                 return res.status(400).json({
@@ -382,14 +484,19 @@ router.put("/:id", adminMiddleware, (req, res) => {
 
                                 db.run(
                                     `UPDATE Doctors SET
-                                    hospital_id = ?, speciality = ?,
-                                    qualification = ?, experience = ?,
-                                    consultation_fee = ?
-                                    WHERE id = ?`,
+                                        hospital_id = ?,
+                                        speciality = ?,
+                                        qualification = ?,
+                                        experience = ?,
+                                        consultation_fee = ?
+                                     WHERE id = ?`,
                                     [
-                                        updatedHospitalId, updatedSpeciality,
-                                        updatedQualification, updatedExperience,
-                                        updatedFee, doctorId
+                                        updatedHospitalId,
+                                        updatedSpeciality,
+                                        updatedQualification,
+                                        updatedExperience,
+                                        updatedFee,
+                                        doctorId
                                     ],
                                     updateErr => {
                                         if (updateErr) {
@@ -422,21 +529,32 @@ router.put("/:id", adminMiddleware, (req, res) => {
                                             });
                                         };
 
-                                        if (!doctor.user_id) return finishUpdate();
+                                        if (!doctor.user_id) {
+                                            return finishUpdate();
+                                        }
 
                                         db.run(
                                             `UPDATE Users SET
-                                            name = ?, email = ?, phone = ?, hospital_id = ?
-                                            WHERE id = ? AND role = 'doctor'`,
+                                                name = ?,
+                                                email = ?,
+                                                phone = ?,
+                                                hospital_id = ?
+                                             WHERE id = ?
+                                             AND role = 'doctor'`,
                                             [
-                                                updatedName, updatedEmail,
-                                                updatedPhone, updatedHospitalId,
+                                                updatedName,
+                                                updatedEmail,
+                                                updatedPhone,
+                                                updatedHospitalId,
                                                 doctor.user_id
                                             ],
                                             userErr => {
                                                 if (userErr) {
                                                     return db.run("ROLLBACK", () => {
-                                                        res.status(userErr.message.includes("UNIQUE") ? 409 : 500).json({
+                                                        res.status(
+                                                            userErr.message.includes("UNIQUE")
+                                                                ? 409 : 500
+                                                        ).json({
                                                             message: userErr.message.includes("UNIQUE")
                                                                 ? "Email already registered."
                                                                 : "Unable to update doctor account."
@@ -453,7 +571,9 @@ router.put("/:id", adminMiddleware, (req, res) => {
                         });
                     };
 
-                    if (!doctor.user_id) return performUpdate();
+                    if (!doctor.user_id) {
+                        return performUpdate();
+                    }
 
                     db.get(
                         "SELECT id FROM Users WHERE email = ? AND id != ?",
@@ -480,7 +600,10 @@ router.put("/:id", adminMiddleware, (req, res) => {
     );
 });
 
+// =====================================
 // DELETE DOCTOR (ADMIN ONLY)
+// =====================================
+
 router.delete("/:id", adminMiddleware, (req, res) => {
     const doctorId = Number(req.params.id);
 
@@ -508,8 +631,10 @@ router.delete("/:id", adminMiddleware, (req, res) => {
 
             db.get(
                 `SELECT
-                    (SELECT COUNT(*) FROM Tokens WHERE doctor_id = ?) AS tokenCount,
-                    (SELECT COUNT(*) FROM DoctorSchedules WHERE doctor_id = ?) AS scheduleCount`,
+                    (SELECT COUNT(*) FROM Tokens
+                     WHERE doctor_id = ?) AS tokenCount,
+                    (SELECT COUNT(*) FROM DoctorSchedules
+                     WHERE doctor_id = ?) AS scheduleCount`,
                 [doctorId, doctorId],
                 (checkErr, result) => {
                     if (checkErr) {
@@ -518,7 +643,10 @@ router.delete("/:id", adminMiddleware, (req, res) => {
                         });
                     }
 
-                    if (result.tokenCount > 0 || result.scheduleCount > 0) {
+                    if (
+                        result.tokenCount > 0 ||
+                        result.scheduleCount > 0
+                    ) {
                         return res.status(409).json({
                             message: "Cannot delete doctor because appointment or OPD schedule records exist."
                         });
@@ -566,10 +694,14 @@ router.delete("/:id", adminMiddleware, (req, res) => {
                                         });
                                     };
 
-                                    if (!doctor.user_id) return finishDelete();
+                                    if (!doctor.user_id) {
+                                        return finishDelete();
+                                    }
 
                                     db.run(
-                                        "DELETE FROM Users WHERE id = ? AND role = 'doctor'",
+                                        `DELETE FROM Users
+                                         WHERE id = ?
+                                         AND role = 'doctor'`,
                                         [doctor.user_id],
                                         userErr => {
                                             if (userErr) {
@@ -594,4 +726,3 @@ router.delete("/:id", adminMiddleware, (req, res) => {
 });
 
 module.exports = router;
-

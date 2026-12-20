@@ -11,29 +11,53 @@ const db = new sqlite3.Database(dbPath, (err) => {
     }
 });
 
-// Small promise helpers used only for start-up, so every step runs IN ORDER.
+// =====================================
+// DATABASE PROMISE HELPERS
+// =====================================
+
 const exec = (sql, params = []) =>
     new Promise((resolve, reject) =>
-        db.run(sql, params, err => (err ? reject(err) : resolve())));
+        db.run(sql, params, err =>
+            err ? reject(err) : resolve()
+        )
+    );
 
 const all = (sql, params = []) =>
     new Promise((resolve, reject) =>
-        db.all(sql, params, (err, rows) => (err ? reject(err) : resolve(rows))));
+        db.all(sql, params, (err, rows) =>
+            err ? reject(err) : resolve(rows)
+        )
+    );
 
-// Add a column to an existing table only if it is missing (safe to run every start)
+// =====================================
+// SAFE DATABASE COLUMN MIGRATION
+// =====================================
+
 async function ensureColumn(table, column, definition) {
     const columns = await all(`PRAGMA table_info(${table})`);
+
     if (!columns.some(c => c.name === column)) {
-        await exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+        await exec(
+            `ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`
+        );
+
         console.log(`Added ${table}.${column}`);
     }
 }
 
+// =====================================
+// DATABASE INITIALIZATION
+// =====================================
+
 async function initialise() {
-    // Wait up to 5s instead of failing when two requests touch the database together
+
     await exec("PRAGMA busy_timeout = 5000");
     await exec("PRAGMA journal_mode = WAL");
     await exec("PRAGMA foreign_keys = ON");
+
+    // =====================================
+    // USERS TABLE
+    // =====================================
 
     await exec(`
         CREATE TABLE IF NOT EXISTS Users (
@@ -50,6 +74,10 @@ async function initialise() {
         )
     `);
 
+    // =====================================
+    // HOSPITALS TABLE
+    // =====================================
+
     await exec(`
         CREATE TABLE IF NOT EXISTS Hospitals (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -61,6 +89,10 @@ async function initialise() {
         )
     `);
 
+    // =====================================
+    // DOCTORS TABLE
+    // =====================================
+
     await exec(`
         CREATE TABLE IF NOT EXISTS Doctors (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -70,10 +102,16 @@ async function initialise() {
             qualification TEXT,
             experience INTEGER,
             consultation_fee REAL,
+            booking_enabled INTEGER DEFAULT 1,
+
             FOREIGN KEY (user_id) REFERENCES Users(id),
             FOREIGN KEY (hospital_id) REFERENCES Hospitals(id)
         )
     `);
+
+    // =====================================
+    // DOCTOR SCHEDULES TABLE
+    // =====================================
 
     await exec(`
         CREATE TABLE IF NOT EXISTS DoctorSchedules (
@@ -83,10 +121,15 @@ async function initialise() {
             start_time TEXT NOT NULL,
             end_time TEXT NOT NULL,
             is_available INTEGER DEFAULT 1,
+
             FOREIGN KEY (doctor_id) REFERENCES Doctors(id),
             UNIQUE (doctor_id, day_of_week)
         )
     `);
+
+    // =====================================
+    // TOKENS TABLE
+    // =====================================
 
     await exec(`
         CREATE TABLE IF NOT EXISTS Tokens (
@@ -111,6 +154,10 @@ async function initialise() {
         )
     `);
 
+    // =====================================
+    // NOTIFICATIONS TABLE
+    // =====================================
+
     await exec(`
         CREATE TABLE IF NOT EXISTS Notifications (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -127,6 +174,10 @@ async function initialise() {
         )
     `);
 
+    // =====================================
+    // AUDIT LOGS TABLE
+    // =====================================
+
     await exec(`
         CREATE TABLE IF NOT EXISTS AuditLogs (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -141,7 +192,10 @@ async function initialise() {
         )
     `);
 
-    // AI feature: patient's preferred alert language
+    // =====================================
+    // PATIENT PREFERENCES TABLE
+    // =====================================
+
     await exec(`
         CREATE TABLE IF NOT EXISTS PatientPreferences (
             patient_id INTEGER PRIMARY KEY,
@@ -150,55 +204,138 @@ async function initialise() {
         )
     `);
 
-    // Upgrade databases created by older versions of the project
+    // =====================================
+    // SAFE DATABASE UPGRADES
+    // Preserve existing database records
+    // =====================================
+
     await ensureColumn("Users", "hospital_id", "INTEGER");
+
     await ensureColumn("Tokens", "appointment_time", "TEXT");
     await ensureColumn("Tokens", "called_at", "DATETIME");
     await ensureColumn("Tokens", "completed_at", "DATETIME");
 
-    // Speed up the queue queries
-    await exec("CREATE INDEX IF NOT EXISTS idx_tokens_doctor_date ON Tokens (doctor_id, appointment_date, status)");
-    await exec("CREATE INDEX IF NOT EXISTS idx_tokens_patient ON Tokens (patient_id)");
-    await exec("CREATE INDEX IF NOT EXISTS idx_notifications_patient ON Notifications (patient_id, is_read)");
+    // FIX: Doctor booking availability
+    await ensureColumn(
+        "Doctors",
+        "booking_enabled",
+        "INTEGER DEFAULT 1"
+    );
 
-    // Sample hospitals FIRST, then sample doctors that point to them by name
+    // =====================================
+    // DATABASE INDEXES
+    // =====================================
+
+    await exec(`
+        CREATE INDEX IF NOT EXISTS idx_tokens_doctor_date
+        ON Tokens (doctor_id, appointment_date, status)
+    `);
+
+    await exec(`
+        CREATE INDEX IF NOT EXISTS idx_tokens_patient
+        ON Tokens (patient_id)
+    `);
+
+    await exec(`
+        CREATE INDEX IF NOT EXISTS idx_notifications_patient
+        ON Notifications (patient_id, is_read)
+    `);
+
+    // =====================================
+    // SAMPLE HOSPITALS
+    // =====================================
+
     const hospitals = [
         ["City Care Hospital", "P B Road, Davangere", "9876543210"],
         ["Sanjeevini Hospital", "MCC B Block, Davangere", "9876543211"],
         ["Government District Hospital", "Davangere", "9876543212"]
     ];
+
     for (const [name, address, phone] of hospitals) {
+
         await exec(
             `INSERT INTO Hospitals (name, address, area, phone)
              SELECT ?, ?, 'Davangere', ?
-             WHERE NOT EXISTS (SELECT 1 FROM Hospitals WHERE name = ?)`,
+             WHERE NOT EXISTS (
+                 SELECT 1 FROM Hospitals WHERE name = ?
+             )`,
             [name, address, phone, name]
         );
     }
 
+    // =====================================
+    // SAMPLE DOCTORS
+    // =====================================
+
     const doctors = [
-        ["City Care Hospital", "Cardiologist", "MBBS, MD Cardiology", 12, 600],
-        ["Sanjeevini Hospital", "Dermatologist", "MBBS, MD Dermatology", 8, 400],
-        ["Government District Hospital", "General Physician", "MBBS, MD General Medicine", 10, 300]
+        [
+            "City Care Hospital",
+            "Cardiologist",
+            "MBBS, MD Cardiology",
+            12,
+            600
+        ],
+        [
+            "Sanjeevini Hospital",
+            "Dermatologist",
+            "MBBS, MD Dermatology",
+            8,
+            400
+        ],
+        [
+            "Government District Hospital",
+            "General Physician",
+            "MBBS, MD General Medicine",
+            10,
+            300
+        ]
     ];
-    for (const [hospital, speciality, qualification, experience, fee] of doctors) {
+
+    for (const [
+        hospital,
+        speciality,
+        qualification,
+        experience,
+        fee
+    ] of doctors) {
+
         await exec(
-            `INSERT INTO Doctors (hospital_id, speciality, qualification, experience, consultation_fee)
-             SELECT h.id, ?, ?, ?, ?
+            `INSERT INTO Doctors (
+                hospital_id,
+                speciality,
+                qualification,
+                experience,
+                consultation_fee,
+                booking_enabled
+             )
+             SELECT h.id, ?, ?, ?, ?, 1
              FROM Hospitals h
              WHERE h.name = ?
                AND NOT EXISTS (
                    SELECT 1 FROM Doctors d
-                   WHERE d.hospital_id = h.id AND d.speciality = ?
+                   WHERE d.hospital_id = h.id
+                   AND d.speciality = ?
                )`,
-            [speciality, qualification, experience, fee, hospital, speciality]
+            [
+                speciality,
+                qualification,
+                experience,
+                fee,
+                hospital,
+                speciality
+            ]
         );
     }
 
-    console.log("Database ready: tables, upgrades and sample data are in place.");
+    console.log(
+        "Database ready: tables, upgrades and sample data are in place."
+    );
 }
 
-// The server waits for this before accepting requests
+// =====================================
+// WAIT FOR DATABASE INITIALIZATION
+// =====================================
+
 db.ready = initialise().catch(error => {
     console.error("DATABASE SETUP FAILED:", error.message);
     process.exit(1);
