@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>SmartCure Q - Hospital Management</title>
 
@@ -17,7 +17,8 @@
 
         .portal-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
             gap: 20px;
             max-width: 1000px;
             margin: 30px auto;
@@ -66,7 +67,9 @@
     </header>
 
     <section class="hero" id="home">
+
         <div class="hero-content">
+
             <h1>Healthcare Made Smarter</h1>
 
             <p>
@@ -75,7 +78,9 @@
             </p>
 
             <a href="#portals" class="btn">Get Started</a>
+
         </div>
+
     </section>
 
     <section class="features" id="features">
@@ -100,6 +105,7 @@
             </div>
 
         </div>
+
     </section>
 
     <!-- LOGIN PORTALS -->
@@ -113,41 +119,58 @@
         <div class="portal-container">
 
             <div class="portal-card">
+
                 <h3>Patient Portal</h3>
+
                 <p>Book tokens and track your appointments.</p>
-                <a href="patient.html" class="portal-link">
+
+                <a href="#login" class="portal-link">
                     Patient Login
                 </a>
+
             </div>
 
             <div class="portal-card">
+
                 <h3>Doctor Portal</h3>
+
                 <p>View patient queues and manage consultations.</p>
+
                 <a href="doctor.html" class="portal-link">
                     Doctor Login
                 </a>
+
             </div>
 
             <div class="portal-card">
+
                 <h3>Receptionist Portal</h3>
+
                 <p>Manage patient tokens and hospital queues.</p>
+
                 <a href="receptionist.html" class="portal-link">
                     Receptionist Login
                 </a>
+
             </div>
 
             <div class="portal-card">
+
                 <h3>Admin Portal</h3>
+
                 <p>Manage hospitals, doctors, staff and reports.</p>
+
                 <a href="admin-login.html" class="portal-link">
                     Admin Login
                 </a>
+
             </div>
 
         </div>
+
     </section>
 
-    <!-- PATIENT REGISTRATION -->
+    <!-- PATIENT LOGIN AND REGISTRATION -->
 
     <section class="auth-section" id="login">
 
@@ -157,11 +180,19 @@
 
             <form id="loginForm">
 
-                <input type="email" id="loginEmail"
-                    placeholder="Email address" required>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Email address"
+                    required
+                >
 
-                <input type="password" id="loginPassword"
-                    placeholder="Password" required>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Password"
+                    required
+                >
 
                 <button type="submit">Login</button>
 
@@ -175,17 +206,33 @@
 
             <form id="registerForm">
 
-                <input type="text" id="name"
-                    placeholder="Full name" required>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Full name"
+                    required
+                >
 
-                <input type="email" id="email"
-                    placeholder="Email address" required>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email address"
+                    required
+                >
 
-                <input type="password" id="password"
-                    placeholder="Password (minimum 8 characters)" required>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password (minimum 8 characters)"
+                    minlength="8"
+                    required
+                >
 
-                <input type="tel" id="phone"
-                    placeholder="Phone number">
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Phone number"
+                >
 
                 <button type="submit">Register</button>
 
@@ -194,11 +241,14 @@
             <p id="registerMessage"></p>
 
         </div>
+
     </section>
 
     <footer>
         <p>© 2026 SmartCure Q | Smarter Healthcare Management</p>
     </footer>
+
+    <!-- Configuration must load first -->
 
     <script src="config.js"></script>
     <script src="app.js"></script>

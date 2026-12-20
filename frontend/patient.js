@@ -1,30 +1,36 @@
+// SmartCure Q - Patient Dashboard
 
-const API_URL = "http://localhost:5000";
+const API_URL = window.SMARTCUREQ_API;
 
 const token = sessionStorage.getItem("patientToken");
 const patientName = sessionStorage.getItem("patientName");
 
-// If the patient is not logged in, return to the login page.
+// Redirect if not logged in.
 if (!token) {
-    window.location.href = "index.html";
+    window.location.replace("index.html#login");
 }
 
-// Display patient's name.
+// Display patient name.
 document.getElementById("welcomeText").textContent =
     `Welcome, ${patientName || "Patient"}!`;
 
 // Logout
-document.getElementById("logoutBtn").addEventListener("click", () => {
+document.getElementById("logoutBtn")
+    .addEventListener("click", () => {
+
     sessionStorage.removeItem("patientToken");
     sessionStorage.removeItem("patientName");
+
     window.location.href = "index.html";
 });
+
 
 // =====================================
 // LOAD HOSPITALS
 // =====================================
 
 async function loadHospitals() {
+
     const hospitalList = document.getElementById("hospitalList");
 
     try {
@@ -32,7 +38,7 @@ async function loadHospitals() {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error("Unable to load hospitals");
+            throw new Error("Unable to load hospitals.");
         }
 
         if (!data.hospitals || data.hospitals.length === 0) {
@@ -52,17 +58,18 @@ async function loadHospitals() {
     } catch (error) {
         hospitalList.textContent =
             "Unable to load hospitals. Please try again.";
+
         console.error(error);
     }
 }
 
-loadHospitals();
 
 // =====================================
-// LOAD ALL DOCTORS FOR DISPLAY
+// LOAD ALL DOCTORS
 // =====================================
 
 async function loadDoctors() {
+
     const doctorList = document.getElementById("doctorList");
 
     try {
@@ -70,7 +77,7 @@ async function loadDoctors() {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error("Unable to load doctors");
+            throw new Error("Unable to load doctors.");
         }
 
         if (!data.doctors || data.doctors.length === 0) {
@@ -93,11 +100,11 @@ async function loadDoctors() {
     } catch (error) {
         doctorList.textContent =
             "Unable to load doctors. Please try again.";
+
         console.error(error);
     }
 }
 
-loadDoctors();
 
 // =====================================
 // TOKEN BOOKING ELEMENTS
@@ -106,41 +113,49 @@ loadDoctors();
 const hospitalSelect = document.getElementById("hospitalSelect");
 const doctorSelect = document.getElementById("doctorSelect");
 
+
 // =====================================
-// LOAD HOSPITALS INTO BOOKING DROPDOWN
+// LOAD BOOKING HOSPITALS
 // =====================================
 
 async function loadBookingHospitals() {
+
     try {
         const response = await fetch(`${API_URL}/api/hospitals`);
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error("Unable to load hospitals");
+            throw new Error("Unable to load hospitals.");
         }
 
         hospitalSelect.innerHTML =
             '<option value="">Choose Hospital</option>';
 
         data.hospitals.forEach(hospital => {
+
             const option = document.createElement("option");
+
             option.value = hospital.id;
             option.textContent = hospital.name;
+
             hospitalSelect.appendChild(option);
         });
 
     } catch (error) {
         console.error(error);
+
         document.getElementById("bookingMessage").textContent =
             "Unable to load hospitals.";
     }
 }
+
 
 // =====================================
 // LOAD DOCTORS FOR SELECTED HOSPITAL
 // =====================================
 
 async function loadBookingDoctors(hospitalId) {
+
     doctorSelect.innerHTML =
         '<option value="">Choose Doctor</option>';
 
@@ -173,14 +188,19 @@ async function loadBookingDoctors(hospitalId) {
             '<option value="">Choose Doctor</option>';
 
         if (!data.doctors || data.doctors.length === 0) {
+
             doctorSelect.innerHTML =
                 '<option value="">No doctors available</option>';
+
             return;
         }
 
         data.doctors.forEach(doctor => {
+
             const option = document.createElement("option");
+
             option.value = doctor.id;
+
             option.textContent = doctor.name
                 ? `${doctor.name} - ${doctor.speciality}`
                 : doctor.speciality;
@@ -201,31 +221,35 @@ async function loadBookingDoctors(hospitalId) {
     }
 }
 
+
 // =====================================
 // HOSPITAL SELECTION EVENT
 // =====================================
 
 hospitalSelect.addEventListener("change", async () => {
+
     const selectedHospital = hospitalSelect.value;
 
-    // Clear previous OPD schedule.
     document.getElementById("opdSchedule").innerHTML =
         "<p>Select a doctor to view OPD timings.</p>";
 
-    // Load only doctors belonging to selected hospital.
     await loadBookingDoctors(selectedHospital);
 });
+
 
 // =====================================
 // LOAD DOCTOR OPD SCHEDULE
 // =====================================
 
 async function loadDoctorSchedule(doctorId) {
+
     const opdSchedule = document.getElementById("opdSchedule");
 
     if (!doctorId) {
+
         opdSchedule.innerHTML =
             "<p>Select a doctor to view OPD timings.</p>";
+
         return;
     }
 
@@ -247,13 +271,16 @@ async function loadDoctorSchedule(doctorId) {
         );
 
         if (schedules.length === 0) {
+
             opdSchedule.innerHTML =
                 "<p>No OPD schedule currently available for this doctor.</p>";
+
             return;
         }
 
         opdSchedule.innerHTML = `
             <h3>🗓️ Doctor OPD Schedule</h3>
+
             ${schedules.map(schedule => `
                 <p>
                     <strong>${schedule.day_of_week}:</strong>
@@ -263,6 +290,7 @@ async function loadDoctorSchedule(doctorId) {
         `;
 
     } catch (error) {
+
         opdSchedule.innerHTML =
             "<p>Unable to load OPD schedule. Please try again.</p>";
 
@@ -270,19 +298,18 @@ async function loadDoctorSchedule(doctorId) {
     }
 }
 
-// Fetch schedule whenever doctor selection changes.
 doctorSelect.addEventListener("change", () => {
     loadDoctorSchedule(doctorSelect.value);
 });
 
-// Load booking dropdown data.
-loadBookingHospitals();
 
 // =====================================
 // BOOK DIGITAL TOKEN
 // =====================================
 
-document.getElementById("bookTokenBtn").addEventListener("click", async () => {
+document.getElementById("bookTokenBtn")
+    .addEventListener("click", async () => {
+
     const hospital_id = hospitalSelect.value;
     const doctor_id = doctorSelect.value;
 
@@ -292,20 +319,24 @@ document.getElementById("bookTokenBtn").addEventListener("click", async () => {
     const appointment_time =
         document.getElementById("appointmentTime").value;
 
-    console.log("Selected Hospital ID:", hospital_id);
-    console.log("Selected Doctor ID:", doctor_id);
-    console.log("Appointment Date:", appointment_date);
+    const bookingMessage =
+        document.getElementById("bookingMessage");
 
-    const bookingMessage = document.getElementById("bookingMessage");
-    const tokenResult = document.getElementById("tokenResult");
-    const bookButton = document.getElementById("bookTokenBtn");
+    const tokenResult =
+        document.getElementById("tokenResult");
+
+    const bookButton =
+        document.getElementById("bookTokenBtn");
 
     bookingMessage.textContent = "";
     tokenResult.innerHTML = "";
 
-    if (!hospital_id || !doctor_id || !appointment_date || !appointment_time) {
+    if (!hospital_id || !doctor_id ||
+        !appointment_date || !appointment_time) {
+
         bookingMessage.textContent =
             "Please select a hospital, doctor and appointment date and time.";
+
         return;
     }
 
@@ -338,31 +369,46 @@ document.getElementById("bookTokenBtn").addEventListener("click", async () => {
         tokenResult.innerHTML = `
             <div class="feature-card">
                 <h3>Your Token is Confirmed!</h3>
+
                 <h2>Token Number: ${data.token.token_number}</h2>
+
                 <p>Appointment Date: ${data.token.appointment_date}</p>
+
                 <p>Appointment Time: ${appointment_time}</p>
-                <p>Estimated Waiting Time: About ${data.token.estimated_wait} minutes${data.token.prediction ? ` (likely ${data.token.prediction.low}-${data.token.prediction.high} min, ${data.token.prediction.confidence} confidence)` : ""}</p>
+
+                <p>
+                    Estimated Waiting Time:
+                    About ${data.token.estimated_wait} minutes
+                    ${data.token.prediction
+                        ? `(likely ${data.token.prediction.low}-${data.token.prediction.high} min, ${data.token.prediction.confidence} confidence)`
+                        : ""}
+                </p>
+
                 <p>Status: ${data.token.status}</p>
             </div>
         `;
 
+        loadMyBookings();
+
     } catch (error) {
+
         bookingMessage.textContent = error.message;
 
     } finally {
+
         bookButton.disabled = false;
         bookButton.textContent = "Book My Token";
     }
 });
+
 
 // =====================================
 // LOAD PATIENT BOOKING HISTORY
 // =====================================
 
 async function loadMyBookings() {
-    const myBookings = document.getElementById("myBookings");
 
-    myBookings.textContent = "Loading your bookings...";
+    const myBookings = document.getElementById("myBookings");
 
     try {
         const response = await fetch(`${API_URL}/api/tokens/my`, {
@@ -378,69 +424,88 @@ async function loadMyBookings() {
             throw new Error(data.message || "Unable to load bookings.");
         }
 
-        if (data.bookings.length === 0) {
+        if (!data.bookings || data.bookings.length === 0) {
+
             myBookings.textContent =
                 "You haven't booked any tokens yet.";
+
             return;
         }
 
         myBookings.innerHTML = data.bookings.map(booking => `
             <div class="feature-card">
+
                 <h3>🎫 Token Number: ${booking.token_number}</h3>
 
                 <p><strong>Hospital:</strong> ${booking.hospital_name}</p>
 
                 <p><strong>Doctor:</strong> ${booking.speciality}</p>
 
-                <p><strong>Appointment Date:</strong> ${booking.appointment_date}</p>
-
-                <p><strong>Appointment Time:</strong> ${booking.appointment_time || "Not available"}</p>
-
-                <p><strong>Current Status:</strong>
-                    ${booking.status.toUpperCase()}
+                <p>
+                    <strong>Appointment Date:</strong>
+                    ${booking.appointment_date}
                 </p>
 
-                <p><strong>Currently Serving Token:</strong>
+                <p>
+                    <strong>Appointment Time:</strong>
+                    ${booking.appointment_time || "Not available"}
+                </p>
+
+                <p>
+                    <strong>Current Status:</strong>
+                    ${(booking.status || "").toUpperCase()}
+                </p>
+
+                <p>
+                    <strong>Currently Serving Token:</strong>
                     ${booking.currently_serving || "No patient called yet"}
                 </p>
 
-                <p><strong>Patients Ahead:</strong>
+                <p>
+                    <strong>Patients Ahead:</strong>
                     ${booking.patients_ahead}
                 </p>
 
-                <p><strong>Estimated Waiting Time:</strong>
-                    About ${booking.estimated_live_wait} minutes${booking.prediction ? ` <small>(likely ${booking.prediction.low}-${booking.prediction.high} min, ${booking.prediction.confidence} confidence, AI-predicted from this doctor's recent pace)</small>` : ""}
+                <p>
+                    <strong>Estimated Waiting Time:</strong>
+                    About ${booking.estimated_live_wait} minutes
+
+                    ${booking.prediction
+                        ? `<small>
+                            (likely ${booking.prediction.low}-${booking.prediction.high} min,
+                            ${booking.prediction.confidence} confidence)
+                           </small>`
+                        : ""}
                 </p>
             </div>
         `).join("");
 
     } catch (error) {
+
         myBookings.textContent = error.message;
         console.error(error);
     }
 }
 
-// Refresh bookings when button is clicked.
 document.getElementById("refreshBookingsBtn")
     .addEventListener("click", loadMyBookings);
 
-// Load bookings when dashboard opens.
-loadMyBookings();
-
-// Automatically refresh queue every 5 seconds.
-setInterval(() => {
-    loadMyBookings();
-}, 5000);
 
 // =====================================
 // PATIENT NOTIFICATIONS
 // =====================================
 
 async function loadNotifications() {
-    const notificationList = document.getElementById("notificationList");
-    const unreadCount = document.getElementById("unreadCount");
 
-    if (!notificationList || !unreadCount) return;
+    const notificationList =
+        document.getElementById("notificationList");
+
+    const unreadCount =
+        document.getElementById("unreadCount");
+
+    if (!notificationList || !unreadCount) {
+        return;
+    }
 
     try {
         const response = await fetch(`${API_URL}/api/notifications`, {
@@ -452,26 +517,32 @@ async function loadNotifications() {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message || "Unable to load notifications.");
+            throw new Error(
+                data.message || "Unable to load notifications."
+            );
         }
 
-        const notifications = data.notifications;
+        const notifications = data.notifications || [];
 
         const unread = notifications.filter(
             notification => notification.is_read === 0
         ).length;
 
-        unreadCount.textContent = `Unread notifications: ${unread}`;
+        unreadCount.textContent =
+            `Unread notifications: ${unread}`;
 
         notificationList.innerHTML = "";
 
         if (notifications.length === 0) {
+
             notificationList.textContent =
                 "You have no notifications yet.";
+
             return;
         }
 
         notifications.forEach(notification => {
+
             const card = document.createElement("div");
             card.className = "feature-card";
 
@@ -482,11 +553,13 @@ async function loadNotifications() {
             message.textContent = notification.message;
 
             const date = document.createElement("small");
+
             date.textContent = new Date(
                 notification.created_at
             ).toLocaleString();
 
             const status = document.createElement("p");
+
             status.textContent =
                 notification.is_read === 1 ? "Read" : "Unread";
 
@@ -496,6 +569,7 @@ async function loadNotifications() {
             card.appendChild(status);
 
             if (notification.is_read === 0) {
+
                 const button = document.createElement("button");
                 button.textContent = "Mark as Read";
 
@@ -510,13 +584,19 @@ async function loadNotifications() {
         });
 
     } catch (error) {
+
         notificationList.textContent = error.message;
         console.error("Notification error:", error);
     }
 }
 
-// Mark one notification as read.
+
+// =====================================
+// MARK ONE NOTIFICATION AS READ
+// =====================================
+
 async function markNotificationRead(notificationId) {
+
     try {
         const response = await fetch(
             `${API_URL}/api/notifications/${notificationId}/read`,
@@ -541,66 +621,79 @@ async function markNotificationRead(notificationId) {
     }
 }
 
-// Mark all notifications as read.
+
+// =====================================
+// MARK ALL NOTIFICATIONS AS READ
+// =====================================
+
 document.getElementById("markAllReadBtn")
     ?.addEventListener("click", async () => {
 
-        try {
-            const response = await fetch(
-                `${API_URL}/api/notifications/read-all`,
-                {
-                    method: "PUT",
-                    headers: {
-                        "Authorization": `Bearer ${token}`
-                    }
+    try {
+        const response = await fetch(
+            `${API_URL}/api/notifications/read-all`,
+            {
+                method: "PUT",
+                headers: {
+                    "Authorization": `Bearer ${token}`
                 }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Unable to update notifications.");
             }
+        );
 
-            loadNotifications();
+        const data = await response.json();
 
-        } catch (error) {
-            alert(error.message);
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Unable to update notifications."
+            );
         }
-    });
+
+        loadNotifications();
+
+    } catch (error) {
+        alert(error.message);
+    }
+});
+
 
 // =====================================
 // REAL-TIME NOTIFICATIONS
 // =====================================
 
-const notificationSocket = io(window.SMARTCUREQ_API, {
-    auth: {
-        token: token
-    }
-});
+if (typeof io !== "undefined") {
 
-notificationSocket.on("new-notification", notification => {
-    console.log("New notification received:", notification);
-    loadNotifications();
+    const notificationSocket = io(API_URL, {
+        auth: {
+            token: token
+        }
+    });
 
-    alert(notification.title + "\n" + notification.message);
-});
+    notificationSocket.on("new-notification", notification => {
 
-notificationSocket.on("connect_error", error => {
-    console.error("Notification connection error:", error.message);
-});
+        console.log("New notification received:", notification);
 
-loadNotifications();
+        loadNotifications();
+
+        alert(notification.title + "\n" + notification.message);
+    });
+
+    notificationSocket.on("connect_error", error => {
+        console.error("Notification connection error:", error.message);
+    });
+}
+
 
 // =====================================
-// APPOINTMENT DATE PICKER
-// Today up to 30 days ahead
+// APPOINTMENT DATE LIMIT
 // =====================================
 
 (function limitAppointmentDates() {
+
     const input = document.getElementById("appointmentDate");
 
-    if (!input) return;
+    if (!input) {
+        return;
+    }
 
     const fmt = d =>
         d.getFullYear() + "-" +
@@ -614,4 +707,22 @@ loadNotifications();
 
     input.min = fmt(start);
     input.max = fmt(end);
+
 })();
+
+
+// =====================================
+// INITIAL DASHBOARD LOADING
+// =====================================
+
+if (token) {
+
+    loadHospitals();
+    loadDoctors();
+    loadBookingHospitals();
+    loadMyBookings();
+    loadNotifications();
+
+    // Refresh queue every 5 seconds.
+    setInterval(loadMyBookings, 5000);
+}

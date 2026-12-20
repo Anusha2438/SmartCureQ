@@ -1,132 +1,273 @@
- 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Patient Dashboard | SmartCure Q</title>
+
     <link rel="stylesheet" href="dashboard.css">
+
 </head>
+
 <body>
 
     <header class="topbar">
+
         <h2>🏥 SmartCure Q</h2>
+
         <button id="logoutBtn">Logout</button>
+
     </header>
 
     <main class="container">
 
+        <!-- WELCOME SECTION -->
+
         <section class="welcome">
+
             <h1 id="welcomeText">Welcome!</h1>
-            <p>Your healthcare journey, simplified. Manage appointments and track your queue easily.</p>
+
+            <p>
+                Your healthcare journey, simplified.
+                Manage appointments and track your queue easily.
+            </p>
+
         </section>
+
+        <!-- DASHBOARD CARDS -->
 
         <section class="dashboard-cards">
 
             <div class="card">
+
                 <div class="card-icon">🏥</div>
+
                 <h3>Find Hospitals</h3>
-                <p>Explore available hospitals and their locations.</p>
+
+                <p>
+                    Explore available hospitals and their locations.
+                </p>
+
                 <a href="#hospitals">Explore Hospitals →</a>
+
             </div>
 
             <div class="card">
+
                 <div class="card-icon">👨‍⚕️</div>
+
                 <h3>Find Doctors</h3>
-                <p>Discover doctors and their specialities.</p>
+
+                <p>
+                    Discover doctors and their specialities.
+                </p>
+
                 <a href="#doctors">Explore Doctors →</a>
+
             </div>
 
             <div class="card">
+
                 <div class="card-icon">🎫</div>
+
                 <h3>Book a Token</h3>
-                <p>Book your digital consultation token.</p>
+
+                <p>
+                    Book your digital consultation token.
+                </p>
+
                 <a href="#tokens">Book Token →</a>
+
             </div>
 
             <div class="card">
+
                 <div class="card-icon">⏱️</div>
+
                 <h3>Live Queue</h3>
-                <p>Track your current queue and waiting time.</p>
+
+                <p>
+                    Track your current queue and waiting time.
+                </p>
+
                 <a href="#queue">View Queue →</a>
+
             </div>
+
             <div class="card">
+
                 <div class="card-icon">🔔</div>
+
                 <h3>Notifications</h3>
-                <p>View updates about your token and consultation.</p>
+
+                <p>
+                    View updates about your token and consultation.
+                </p>
+
                 <a href="#notifications">View Notifications →</a>
+
             </div>
+
         </section>
+
+        <!-- HOSPITALS -->
 
         <section class="info-section" id="hospitals">
+
             <h2>🏥 Available Hospitals</h2>
-            <p>Find hospitals available on SmartCure Q.</p>
-            <div id="hospitalList">Loading hospitals...</div>
+
+            <p>
+                Find hospitals available on SmartCure Q.
+            </p>
+
+            <div id="hospitalList">
+                Loading hospitals...
+            </div>
+
         </section>
+
+        <!-- DOCTORS -->
 
         <section class="info-section" id="doctors">
+
             <h2>👨‍⚕️ Available Doctors</h2>
-            <p>View doctor specialities, experience and consultation fees.</p>
-            <div id="doctorList">Loading doctors...</div>
+
+            <p>
+                View doctor specialities, experience and consultation fees.
+            </p>
+
+            <div id="doctorList">
+                Loading doctors...
+            </div>
+
         </section>
+
+        <!-- AI SYMPTOM ASSISTANT -->
 
         <section class="booking-section" id="ai-assistant">
+
             <h2>🤖 AI Symptom Assistant</h2>
-            <p>Describe how you feel in any language. We suggest the right speciality and the doctor with the shortest predicted wait.</p>
+
+            <p>
+                Describe how you feel in any language.
+                We suggest the right speciality and the doctor
+                with the shortest predicted wait.
+            </p>
 
             <div class="booking-form">
-                <textarea id="symptomInput" rows="3" maxlength="600"
-                    placeholder="e.g. I have had chest pain since morning / मुझे कई दिनों से बुखार और खांसी है"></textarea>
-                <button type="button" id="triageBtn">Find the right doctor</button>
+
+                <textarea
+                    id="symptomInput"
+                    rows="3"
+                    maxlength="600"
+                    placeholder="e.g. I have had chest pain since morning / मुझे कई दिनों से बुखार और खांसी है"
+                ></textarea>
+
+                <button type="button" id="triageBtn">
+                    Find the right doctor
+                </button>
+
                 <div id="triageResult"></div>
 
-                <label for="alertLanguage">🌐 Language for my alerts</label>
-                <select id="alertLanguage"><option value="en">English</option></select>
+                <label for="alertLanguage">
+                    🌐 Language for my alerts
+                </label>
+
+                <select id="alertLanguage">
+                    <option value="en">English</option>
+                </select>
+
                 <p id="languageMessage"></p>
+
             </div>
+
         </section>
+
+        <!-- TOKEN BOOKING -->
 
         <section class="booking-section" id="tokens">
 
             <h2>🎫 Book Your Digital Token</h2>
-            <p>Select your hospital, doctor and appointment details.</p>
+
+            <p>
+                Select your hospital, doctor and appointment details.
+            </p>
 
             <div class="booking-form">
 
-                <label for="hospitalSelect">Select Hospital</label>
+                <label for="hospitalSelect">
+                    Select Hospital
+                </label>
+
                 <select id="hospitalSelect">
+
                     <option value="">Choose Hospital</option>
+
                 </select>
 
-                <label for="doctorSelect">Select Doctor</label>
+                <label for="doctorSelect">
+                    Select Doctor
+                </label>
+
                 <select id="doctorSelect">
+
                     <option value="">Choose Doctor</option>
+
                 </select>
 
                 <div id="opdSchedule" class="opd-schedule">
+
                     <p>Select a doctor to view OPD timings.</p>
+
                 </div>
 
-                <label for="appointmentDate">Appointment Date</label>
-                <input type="date" id="appointmentDate" required>
+                <label for="appointmentDate">
+                    Appointment Date
+                </label>
 
-                <label for="appointmentTime">Appointment Time</label>
-                <input type="time" id="appointmentTime" required>
+                <input
+                    type="date"
+                    id="appointmentDate"
+                    required
+                >
+
+                <label for="appointmentTime">
+                    Appointment Time
+                </label>
+
+                <input
+                    type="time"
+                    id="appointmentTime"
+                    required
+                >
 
                 <button type="button" id="bookTokenBtn">
                     Book My Token
                 </button>
 
                 <p id="bookingMessage"></p>
+
                 <div id="tokenResult"></div>
 
             </div>
+
         </section>
+
+        <!-- LIVE QUEUE -->
 
         <section class="booking-section" id="queue">
 
-            <h2>⏱️ My Bookings & Live Queue</h2>
-            <p>Track your appointments, token status and estimated waiting time.</p>
+            <h2>⏱️ My Bookings &amp; Live Queue</h2>
+
+            <p>
+                Track your appointments, token status
+                and estimated waiting time.
+            </p>
 
             <div id="myBookings">
                 Loading your bookings...
@@ -137,36 +278,63 @@
             </button>
 
         </section>
-<!-- PATIENT NOTIFICATIONS -->
-<section class="info-section" id="notifications">
 
-    <h2>🔔 My Notifications</h2>
+        <!-- PATIENT NOTIFICATIONS -->
 
-    <p>Stay updated about your token and consultation.</p>
+        <section class="info-section" id="notifications">
 
-    <div class="notification-header">
-        <span id="unreadCount">Unread notifications: 0</span>
+            <h2>🔔 My Notifications</h2>
 
-        <button type="button" id="markAllReadBtn">
-            Mark All as Read
-        </button>
-    </div>
+            <p>
+                Stay updated about your token and consultation.
+            </p>
 
-    <div id="notificationList">
-        Loading notifications...
-    </div>
+            <div class="notification-header">
 
-</section>
+                <span id="unreadCount">
+                    Unread notifications: 0
+                </span>
+
+                <button type="button" id="markAllReadBtn">
+                    Mark All as Read
+                </button>
+
+            </div>
+
+            <div id="notificationList">
+                Loading notifications...
+            </div>
+
+        </section>
+
     </main>
 
     <footer>
         <p>© 2026 SmartCure Q | Smarter Healthcare Management</p>
     </footer>
 
+    <!-- BACKEND CONFIGURATION -->
+
     <script src="config.js"></script>
-    <script>document.write('<script src="' + window.SMARTCUREQ_API + '/socket.io/socket.io.js"><\/script>');</script>
-<script src="patient.js"></script>
-<script src="ai-assistant.js"></script>
+
+    <!-- SOCKET.IO -->
+
+    <script>
+        document.write(
+            '<script src="' +
+            window.SMARTCUREQ_API +
+            '/socket.io/socket.io.js"><\/script>'
+        );
+    </script>
+
+    <!-- PATIENT DASHBOARD -->
+
+    <script src="patient.js"></script>
+
+    <!-- AI ASSISTANT -->
+
+    <script src="ai-assistant.js"></script>
 
 </body>
+
 </html>
